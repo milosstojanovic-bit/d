@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusGo - gradski prevoz Banja Luka</title>
+    <meta
+      name="description"
+      content="BusGo web aplikacija po uzoru na Figma dizajn: pocetna, meni, dopuna racuna, kupovina karte i interaktivna mapa Banja Luke."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="busgo.css" />
+  </head>
+  <body>
+    <main>
+      <section class="page active" id="page-home" data-page="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <a class="profile-fab" href="./profil.html" aria-label="Profil korisnika" style="text-decoration:none;">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 15c6 0 10 3.4 10 8H6c0-4.6 4-8 10-8Z" /></svg>
+              <span id="profile-status">Profil</span>
+            </a>
+            <p class="eyebrow" data-i18n="heroEyebrow">Gradski prevoz bez cekanja i saltera</p>
+            <h1>BusGo</h1>
+            <p class="hero-lede" data-i18n="heroLead">
+              Prati linije u Banja Luci, kupi kartu, dopuni racun i provjeri stanje saobracaja na jednom mjestu.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-action nav-link" type="button" data-page-target="map">Pogledaj mapu</button>
+              <button class="secondary-action nav-link" type="button" data-page-target="tickets" data-requires-auth="true">Kupi kartu</button>
+            </div>
+            <dl class="hero-stats">
+              <div>
+                <dt id="hero-balance">12,50 KM</dt>
+                <dd data-i18n="cardBalance">stanje na kartici</dd>
+              </div>
+              <div>
+                <dt>4</dt>
+                <dd data-i18n="mainActions">glavne akcije</dd>
+              </div>
+              <div>
+                <dt>Redovno</dt>
+                <dd data-i18n="trafficStatus">status saobracaja</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="home-console" aria-label="Interaktivna BusGo pocetna">
+            <div class="auth-entry" id="auth-entry">
+              <div>
+                <span>BusGo nalog</span>
+                <strong id="auth-entry-title">Prijavi se ili kreiraj novi profil</strong>
+              </div>
+              <div class="auth-entry-actions">
+                <a class="primary-action" id="open-login" href="./Login1.html">Prijava</a>
+                <a class="secondary-action" id="open-register" href="./Login1.html">Registracija</a>
+              </div>
+              <p id="auth-message">Za dopunu, kupovinu karte i aktivne karte potrebna je prijava.</p>
+            </div>
+            <article class="wallet-panel">
+              <span>Stanje na kartici</span>
+              <strong data-balance-label>12,50KM</strong>
+              <button class="primary-action nav-link" type="button" data-page-target="topup" data-requires-auth="true">Dopuni racun</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <button class="module-card nav-link" type="button" data-page-target="map">
+            <span class="module-icon search-icon" aria-hidden="true"></span>
+            <strong>Mapa linija</strong>
+            <small>Pratiti buseve uživo</small>
+          </button>
+          <button class="module-card nav-link" type="button" data-page-target="tickets" data-requires-auth="true">
+            <span class="module-icon ticket-icon" aria-hidden="true"></span>
+            <strong>Kupi kartu</strong>
+            <small>Jednosmjerna, dnevna i studentska karta</small>
+          </button>
+          <a class="module-card" href="./pretraga-rute.html">
+            <span class="module-icon bus-icon" aria-hidden="true"></span>
+            <strong>Pronalaženje rute</strong>
+            <small>Od tačke A do tačke B</small>
+          </a>
+          <a class="module-card" href="./redovi-voznje.html">
+            <span class="module-icon bus-icon" aria-hidden="true"></span>
+            <strong>Red vožnje</strong>
+            <small>Polasci svih gradskih linija</small>
+          </a>
+          <a class="module-card" href="./omiljene.html">
+            <span class="module-icon search-icon" aria-hidden="true"></span>
+            <strong>Omiljene linije</strong>
+            <small>Brz pristup linijama koje koristiš</small>
+          </a>
+          <button class="module-card nav-link" type="button" data-page-target="topup" data-requires-auth="true">
+            <span class="module-icon ticket-icon" aria-hidden="true"></span>
+            <strong>Dopuna računa</strong>
+            <small>Dopuni BusGo karticu</small>
+          </button>
+        </div>
+
+        <div class="status-strip">
+          <strong>Status saobracaja</strong>
+          <span>Sve linije saobracaja voze redovno.</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px;">
+          <div class="theme-switcher" aria-label="Odabir teme">
+            <span data-i18n="themeLabel">Tema</span>
+            <button class="theme-option active" type="button" data-theme="light" data-i18n="lightTheme">Bijela</button>
+            <button class="theme-option" type="button" data-theme="dark" data-i18n="darkTheme">Crna</button>
+          </div>
+          <div class="language-switcher" aria-label="Odabir jezika">
+            <span data-i18n="languageLabel">Jezik</span>
+            <button class="language-option active" type="button" data-language="sr">Srpski</button>
+            <button class="language-option" type="button" data-language="en">English</button>
+          </div>
+        </div>
+
+        <section class="history-panel">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Istorija</p>
+              <h3>Istorija transakcija</h3>
+            </div>
+            <button class="secondary-action nav-link" type="button" data-page-target="topup">Nova dopuna</button>
+          </div>
+          <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="active-tickets-panel">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Karte</p>
+              <h3>Aktivne karte</h3>
+            </div>
+            <button class="secondary-action nav-link" type="button" data-page-target="tickets" data-requires-auth="true">Kupi novu</button>
+          </div>
+          <div class="active-ticket-list" id="active-ticket-list"></div>
+        </section>
+      </section>
+
+      <section class="page app-page" id="page-topup" data-page="topup">
+        <div class="page-heading">
+          <p class="eyebrow">Dopuna racuna</p>
+          <h2>Dopuni BusGo karticu</h2>
+          <p>Odaberi iznos ili unesi svoj. Interakcija odmah osvjezava stanje racuna na svim ekranima.</p>
+        </div>
+        <div class="payment-layout">
+          <form class="topup-form" id="topup-form">
+            <label for="topup-name">Ime korisnika</label>
+            <input id="topup-name" type="text" value="Andrej Radivojac" autocomplete="name" />
+            <label for="topup-card">Broj BusGo kartice</label>
+            <input id="topup-card" type="text" value="BG-2041-7742" />
+            <fieldset>
+              <legend>Iznos dopune</legend>
+              <div class="amount-grid">
+                <button class="amount-option active" type="button" data-amount="5">5 KM</button>
+                <button class="amount-option" type="button" data-amount="10">10 KM</button>
+                <button class="amount-option" type="button" data-amount="20">20 KM</button>
+                <button class="amount-option" type="button" data-amount="50">50 KM</button>
+              </div>
+            </fieldset>
+            <label for="custom-amount">Drugi iznos</label>
+            <input id="custom-amount" type="number" min="1" max="100" step="1" placeholder="npr. 15" />
+            <fieldset>
+              <legend>Nacin placanja</legend>
+              <div class="payment-methods">
+                <button class="payment-method active" type="button" data-payment-method="Kartica">
+                  <span>Kartica</span>
+                  <small>Visa / Mastercard</small>
+                </button>
+                <button class="payment-method" type="button" data-payment-method="Mobilni racun">
+                  <span>Mobilni racun</span>
+                  <small>Placanje preko operatera</small>
+                </button>
+                <button class="payment-method" type="button" data-payment-method="Bankovni transfer">
+                  <span>Bankovni transfer</span>
+                  <small>Uplata na racun</small>
+                </button>
+              </div>
+            </fieldset>
+            <div class="payment-details" id="payment-details"></div>
+            <button class="primary-action full-action" type="submit">Dopuni racun</button>
+          </form>
+          <aside class="receipt-card" aria-live="polite">
+            <span>Trenutno stanje</span>
+            <strong data-balance-label>12,50KM</strong>
+            <div class="receipt-line">
+              <span>Dopuna</span>
+              <b id="selected-amount">5,00 KM</b>
+            </div>
+            <div class="receipt-line">
+              <span>Novo stanje</span>
+              <b id="new-balance">17,50 KM</b>
+            </div>
+            <div class="receipt-line">
+              <span>Placanje</span>
+              <b id="selected-payment">Kartica</b>
+            </div>
+            <p id="topup-message">Kartica je spremna za dopunu.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page app-page" id="page-tickets" data-page="tickets">
+        <div class="page-heading">
+          <p class="eyebrow">Kupovina karte</p>
+          <h2>Izaberi kartu za voznju</h2>
+          <p>Model prati Figma ekran sa ponudama: cijena, prevoznik, vazenje i jasna akcija za kupovinu.</p>
+        </div>
+        <div class="ticket-tabs" aria-label="Tip ponude">
+          <button class="ticket-tab active" type="button" data-ticket-plan="single">Jedan prevoznik</button>
+          <button class="ticket-tab" type="button" data-ticket-plan="shared">Zajednicka</button>
+          <button class="ticket-tab" type="button" data-ticket-plan="personal">Za tebe</button>
+        </div>
+        <div class="ticket-controls">
+          <label for="carrier-select">Prevoznik</label>
+          <select id="carrier-select">
+            <option value="Pavlovic Turs">Pavlovic Turs</option>
+            <option value="Bocac Turs">Bocac Turs</option>
+            <option value="Autoprevoz Banja Luka">Autoprevoz Banja Luka</option>
+          </select>
+          <label for="ticket-type-select">Tip karte</label>
+          <select id="ticket-type-select">
+            <option value="oneway">Jednosmjerna</option>
+            <option value="daily">Dnevna</option>
+            <option value="weekly">Sedmicna</option>
+          </select>
+        </div>
+        <div class="ticket-shop" id="ticket-shop"></div>
+        <div class="purchase-panel">
+          <div>
+            <span>Odabrana karta</span>
+            <strong id="chosen-ticket">Jednosmjerna</strong>
+          </div>
+          <div>
+            <span>Cijena</span>
+            <strong id="chosen-price">2,30 KM</strong>
+          </div>
+          <button class="primary-action" id="buy-ticket" type="button">Kupi kartu</button>
+          <p id="ticket-message">Aktivna karta ce se prikazati nakon kupovine.</p>
+        </div>
+        <section class="active-tickets-panel ticket-active-section">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Pregled</p>
+              <h3>Aktivne karte</h3>
+            </div>
+          </div>
+          <div class="active-ticket-list" id="ticket-page-active-list"></div>
+        </section>
+      </section>
+
+      <section class="page app-page" id="page-map" data-page="map">
+        <div class="page-heading">
+          <p class="eyebrow">Interaktivna mapa</p>
+          <h2>Linije kroz Banja Luku</h2>
+          <p>Pretraži broj linije (npr. 1, 2 ili 3) ili naziv stanice i pogledaj gdje se trenutno nalazi bus.</p>
+        </div>
+        <form class="bus-search" id="bus-search-form" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px 0;">
+          <input id="bus-search-input" type="text" placeholder="npr. 1, Centar, Lauš…" style="flex:1;min-width:220px;padding:12px 16px;border-radius:14px;border:1px solid rgba(15,23,42,0.12);font:inherit;font-size:1rem;" />
+          <button class="primary-action" type="submit">Pretraži</button>
+          <button class="secondary-action" type="button" id="bus-search-clear">Prikaži sve</button>
+        </form>
+        <div class="map-layout">
+          <aside class="route-panel">
+            <label for="route-select">Linija</label>
+            <select id="route-select">
+              <option value="1">Linija 1: Lazarevo - Centar - Starčevica</option>
+              <option value="2">Linija 2: Lauš - Centar - Borik</option>
+              <option value="3">Linija 3: Kampus - Centar - Obilićevo</option>
+            </select>
+            <div class="route-summary" aria-live="polite">
+              <span id="route-title">Linija 1</span>
+              <strong id="route-time">7 min</strong>
+              <p id="route-description">Najblizi bus stize kod stanice Centar.</p>
+            </div>
+            <ul class="station-list" id="station-list"></ul>
+          </aside>
+          <div class="city-map live-map" aria-label="Mapa Banja Luke sa živim pozicijama buseva">
+            <svg id="live-map-svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa linija">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(15,23,42,0.05)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="800" height="520" fill="url(#grid)"/>
+              <!-- Vrbas river -->
+              <path d="M 60 60 Q 220 180 280 260 T 520 380 T 760 460" stroke="#7cc4ff" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.55"/>
+              <text x="120" y="50" font-size="14" fill="#0f4da8" font-weight="700">Vrbas</text>
+              <!-- Lines (drawn dynamically by JS) -->
+              <g id="map-routes"></g>
+              <!-- Stations (drawn dynamically) -->
+              <g id="map-stations"></g>
+              <!-- Live buses (drawn dynamically) -->
+              <g id="map-buses"></g>
+            </svg>
+            <div class="map-overlay-card">
+              <span id="map-overlay-route">Linija 1</span>
+              <strong id="map-overlay-station">Centar</strong>
+              <small id="map-overlay-time">Dolazak za 7 min</small>
+            </div>
+          </div>
+        </div>
+        <section class="route-path-panel">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Putanja</p>
+              <h3>Kretanje busa na liniji</h3>
+            </div>
+            <span id="route-progress-label">Centar za 7 min</span>
+          </div>
+          <div class="route-track" id="route-track"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="qr-modal" hidden>
+      <div class="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+        <button class="modal-close" id="close-qr" type="button" aria-label="Zatvori QR kod">×</button>
+        <p class="eyebrow">Aktivna karta</p>
+        <h2 id="qr-title">QR kod za voznju</h2>
+        <div class="qr-code" id="qr-code" aria-label="QR kod"></div>
+        <p id="qr-details">Karta je spremna za kontrolu.</p>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="login-modal" hidden>
+      <form class="login-modal" id="auth-form" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button class="modal-close" id="close-login" type="button" aria-label="Zatvori prijavu">×</button>
+        <p class="eyebrow">Prijava</p>
+        <h2 id="login-title">Prijavi se u BusGo</h2>
+        <div class="auth-card-head">
+          <div>
+            <span>Nacin prijave</span>
+            <strong>Odaberi kako zelis nastaviti</strong>
+          </div>
+        </div>
+        <div class="auth-tabs" aria-label="Nacin prijave">
+          <button class="auth-tab active" type="button" data-login-method="email">Email</button>
+          <button class="auth-tab" type="button" data-login-method="google">Google</button>
+          <button class="auth-tab" type="button" data-login-method="phone">Telefon</button>
+        </div>
+        <div class="login-fields" id="login-fields">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" value="andrej@busgo.ba" autocomplete="email" />
+          <label for="auth-password">Lozinka</label>
+          <input id="auth-password" type="password" value="busgo123" autocomplete="current-password" />
+        </div>
+        <button class="primary-action full-action" id="auth-submit" type="submit">Prijavi se</button>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="register-modal" hidden>
+      <form class="register-modal" id="register-form" role="dialog" aria-modal="true" aria-labelledby="register-title">
+        <button class="modal-close" id="close-register" type="button" aria-label="Zatvori registraciju">×</button>
+        <p class="eyebrow">Registracija</p>
+        <h2 id="register-title">Kreiraj BusGo nalog</h2>
+        <div class="register-grid">
+          <label for="register-first-name">Ime</label>
+          <input id="register-first-name" type="text" placeholder="npr. Andrej" required />
+          <label for="register-last-name">Prezime</label>
+          <input id="register-last-name" type="text" placeholder="npr. Radivojac" required />
+          <label for="register-phone">Broj telefona</label>
+          <input id="register-phone" type="tel" placeholder="+387 65 123 456" required />
+          <label for="register-user-type">Tip korisnika</label>
+          <select id="register-user-type" required>
+            <option value="djacka">Djacka</option>
+            <option value="gradjanska">Gradjanska</option>
+          </select>
+        </div>
+        <button class="primary-action full-action" type="submit">Registruj se</button>
+        <p id="register-message">Nakon registracije mozes odmah koristiti BusGo.</p>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="live-map.js"></script>
+    <script src="busgo.js"></script>
+  </body>
+</html>

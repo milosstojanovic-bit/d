@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#007aff" />
+    <title>BusGo | Prijava kašnjenja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./profil.css" />
+  <link rel="stylesheet" href="./busgo.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <nav class="site-nav">
+        <a class="brand" href="./profil.html"><span>BG</span><strong>BusGo</strong></a>
+        <div class="nav-links"><a href="./index.html">Početna</a><a href="./pretraga-rute.html">Rute</a><a href="./profil.html">Profil</a><a class="active" href="./profil-kasnjenje.html">Prijava kašnjenja</a><a href="./profil-kvar.html">Kvar</a></div>
+        <div class="nav-tools">
+          <a class="secondary-btn compact" href="./profil.html">Nazad</a>
+          <a class="nav-alert" href="./profil-obavjestenja.html" aria-label="Obavještenja"><svg viewBox="0 0 24 24"><path d="M12 3.75a4.25 4.25 0 0 0-4.25 4.25v2.29c0 .7-.23 1.37-.67 1.91L5.7 13.97a1.5 1.5 0 0 0 1.16 2.46h10.28a1.5 1.5 0 0 0 1.16-2.46l-1.38-1.77a3.02 3.02 0 0 1-.67-1.91V8A4.25 4.25 0 0 0 12 3.75Z" /><path d="M9.75 18a2.25 2.25 0 0 0 4.5 0" /></svg><span>1</span></a>
+        </div>
+      </nav>
+
+      <section class="page-title">
+        <p class="eyebrow">Linije</p>
+        <h1>Prijavi kašnjenje</h1>
+        <p class="lead">Unesi liniju, stanicu i procjenu kašnjenja kako bi ostali korisnici dobili precizniju informaciju.</p>
+      </section>
+
+      <form class="panel edit-form" action="mailto:support@busgo.ba" method="post" enctype="text/plain">
+        <div class="form-grid">
+          <label>Linija<input name="linija" placeholder="npr. Linija 14" required /></label>
+          <label>Stanica<input name="stanica" placeholder="npr. Centar" required /></label>
+          <label>Kašnjenje<select name="kasnjenje"><option>5-10 minuta</option><option>10-20 minuta</option><option>20+ minuta</option></select></label>
+          <label>Smjer<input name="smjer" placeholder="npr. prema Starčevici" /></label>
+        </div>
+          <label class="full-label">Napomena<textarea name="napomena" placeholder="Šta se desilo?"></textarea></label>
+        <div class="form-actions"><a class="secondary-btn" href="./profil.html">Otkaži</a><button class="primary-btn" type="submit">Pošalji prijavu</button></div>
+      </form>
+    </main>
+  <script src="./busgo.js"></script>
+</body>
+</html>
+

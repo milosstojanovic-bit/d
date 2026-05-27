@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusGo | Prijava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./busgo.css" />
+    <style>
+        :root {
+            --primary: #007aff;
+            --accent: #00e676;
+            --dark: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --input-bg: #f9fafb;
+            --bg: #ffffff;
+            --card-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --dark: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #374151;
+            --input-bg: #1f2937;
+            --bg: #111827;
+            --card-bg: #1f2937;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            background:
+              radial-gradient(800px 500px at 100% 0%, rgba(0,122,255,0.18), transparent 60%),
+              radial-gradient(700px 500px at 0% 100%, rgba(0,230,118,0.12), transparent 60%),
+              linear-gradient(180deg, #f0f6ff 0%, #e6efff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+        [data-theme="dark"] body, body[data-theme="dark"] {
+            background:
+              radial-gradient(800px 500px at 100% 0%, rgba(22,119,255,0.22), transparent 60%),
+              radial-gradient(700px 500px at 0% 100%, rgba(0,230,118,0.10), transparent 60%),
+              linear-gradient(180deg, #0a1428 0%, #060d1f 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 36px 30px 32px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.16), 0 1px 0 rgba(255,255,255,0.6) inset;
+            position: relative;
+            border: 1px solid var(--border);
+            transition: background 0.3s, border-color 0.3s;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .bus-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 12px;
+            background: linear-gradient(145deg, #1677ff, #0f4da8);
+            color: #fff;
+            border-radius: 20px;
+            font-size: 32px;
+            box-shadow: 0 14px 32px rgba(22, 119, 255, 0.40);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--dark);
+            letter-spacing: -0.03em;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--input-bg);
+            font-size: 16px;
+            color: var(--dark);
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0,122,255,0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 12px;
+            box-shadow: 0 12px 30px rgba(0,122,255,0.24);
+            transition: transform 0.15s;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            margin: 18px 0;
+            position: relative;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 38%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        .google-btn {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            font-family: inherit;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .google-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.01);
+        }
+
+        .google-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .method-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .method-card {
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            text-align: center;
+            font-family: inherit;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .method-card.selected {
+            border-color: var(--primary);
+            background: rgba(0, 122, 255, 0.08);
+            color: var(--primary);
+        }
+
+        .dynamic-field { display: none; }
+        .dynamic-field.visible { display: block; }
+
+        .google-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .google-modal-content {
+            background: #fff;
+            border-radius: 24px;
+            width: min(420px, 100%);
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 32px 90px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.05);
+            animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .google-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            font-size: 16px;
+            color: #1f1f1f;
+            background: linear-gradient(180deg, #fafafa 0%, #fff 100%);
+        }
+
+        .account-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+            cursor: pointer;
+            border-bottom: 1px solid #f5f5f5;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .account-item:hover {
+            background: linear-gradient(90deg, #f8f9ff 0%, #fff 100%);
+            border-left: 3px solid #1a73e8;
+            padding-left: 21px;
+        }
+
+        .account-item:last-child {
+            border-bottom: none;
+        }
+
+        .account-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+
+        .account-item:hover .account-avatar {
+            transform: scale(1.08);
+        }
+
+        .account-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 2px;
+        }
+        .account-info p {
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        /* Jezici */
+        .lang-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .switch-text {
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            text-align: center;
+        }
+
+        .switch-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .switch-text a:hover { text-decoration: underline; }
+
+        .otp-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .otp-input {
+            width: 55px;
+            height: 55px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--dark);
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 230, 118, 0.15);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin: 0 auto 20px auto;
+        }
+    </style>
+</head>
+<body class="busgo-no-topnav"> <!-- Tema se nasljeđuje iz aplikacije (busgo.settings.v2) -->
+
+<div class="container">
+    <div class="logo-area">
+        <div class="bus-icon">🚌</div>
+        <div class="logo">Bus<span>Go</span></div>
+        <div class="subtitle" id="app-subtitle">Tvoj pametan prevoz</div>
+    </div>
+
+    <hr style="border: 0; height: 1px; background: var(--border); margin-bottom: 25px;">
+
+    <!-- 1. EKRAN: JEZIK (preskoci - idi direktno na welcome) -->
+    <div class="screen" id="screen-lang">
+        <h3 style="font-weight: 700; color: var(--dark); margin-bottom: 5px;">Izaberite jezik</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px;">Choose your language</p>
+        <div class="lang-box">
+            <button class="lang-btn" onclick="setLanguage('sr')">🇷🇸 &nbsp; Srpski jezik</button>
+            <button class="lang-btn" onclick="setLanguage('en')">🇬🇧 &nbsp; English Language</button>
+        </div>
+    </div>
+
+    <!-- 2. EKRAN: WELCOME -->
+    <div class="screen active" id="screen-welcome">
+        <h2 id="welcome-title" style="margin-bottom: 10px; color: var(--dark);">Dobrodošli</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;" id="welcome-desc">Rezervišite karte i pratite vaš autobus u realnom vremenu.</p>
+        <button class="btn" onclick="showScreen('screen-login')" id="btn-goto-login">Prijavi se</button>
+        <p class="switch-text"><span id="txt-welcome-no-account">nemaš nalog?</span> <a href="#" onclick="showScreen('screen-register')" id="lnk-welcome-register">registruj se</a></p>
+    </div>
+
+    <!-- 3. EKRAN: LOGIN -->
+    <div class="screen" id="screen-login">
+        <h2 id="login-title" style="margin-bottom: 20px; color: var(--dark);">Prijava</h2>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label id="lbl-login-user">Email ili Broj telefona</label>
+                <input type="text" required placeholder="primer@mejl.com ili +381...">
+            </div>
+            <div class="form-group">
+                <label id="lbl-login-pass">Lozinka</label>
+                <input type="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn" id="btn-login">Uloguj se</button>
+        </form>
+
+        <div class="divider" id="div-or">ili</div>
+
+        <button class="google-btn" type="button" onclick="openGooglePicker()">
+            <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span id="btn-google-login">Nastavi putem Google-a</span>
+        </button>
+
+        <p class="switch-text"><span id="txt-no-account">nemaš nalog?</span> <a href="#" onclick="showScreen('screen-register')" id="lnk-register">registruj se</a></p>
+    </div>
+
+    <!-- 4. EKRAN: REGISTRACIJA -->
+    <div class="screen" id="screen-register">
+        <h2 id="register-title" style="color: var(--dark); margin-bottom: 4px;">Registracija</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Brzo i besplatno — kreiraj nalog za pametan prevoz.</p>
+        
+        <div class="method-selector">
+            <button type="button" class="method-card selected" id="card-sms" onclick="setRegisterMethod('sms')">
+                📱 Broj & SMS
+            </button>
+            <button type="button" class="method-card" id="card-email" onclick="setRegisterMethod('email')">
+                ✉️ E-mail adresa
+            </button>
+        </div>
+
+        <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label id="lbl-reg-name">Ime i prezime</label>
+                <input type="text" required placeholder="Marko Marković">
+            </div>
+
+            <div class="form-group dynamic-field visible" id="field-phone">
+                <label id="lbl-reg-phone">Broj telefona</label>
+                <input type="tel" id="reg-phone" placeholder="+381 60 123 4567">
+            </div>
+
+            <div class="form-group dynamic-field" id="field-email">
+                <label id="lbl-reg-email">Email adresa</label>
+                <input type="email" id="reg-email" placeholder="marko@gmail.com">
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-reg-pass">Lozinka</label>
+                <input type="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn" id="btn-register">Pošalji kod za verifikaciju</button>
+        </form>
+
+        <div class="divider" id="div-or-reg">ili</div>
+
+        <button class="google-btn" type="button" onclick="openGooglePicker()">
+            <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span id="btn-google-reg">Registruj se preko Google-a</span>
+        </button>
+
+        <p class="switch-text"><span id="txt-have-account">već imaš nalog?</span> <a href="#" onclick="showScreen('screen-login')" id="lnk-login">prijavi se</a></p>
+    </div>
+
+    <!-- 5. EKRAN: VERIFIKACIJA KODA -->
+    <div class="screen" id="screen-verify">
+        <div style="font-size: 40px; margin-bottom: 10px;">🔒</div>
+        <h2 id="verify-title" style="margin-bottom: 10px; color: var(--dark);">Verifikacija</h2>
+        <p id="verify-desc" style="font-size: 14px; color: var(--text-muted); line-height: 1.5;"></p>
+        
+        <form onsubmit="handleVerification(event)">
+            <div class="otp-container">
+                <input type="text" class="otp-input" maxlength="1" required oninput="moveNext(this, 0)">
+                <input type="text" class="otp-input" maxlength="1" required oninput="moveNext(this, 1)">
+                <input type="text" class="otp-input" maxlength="1" required oninput="moveNext(this, 2)">
+                <input type="text" class="otp-input" maxlength="1" required oninput="moveNext(this, 3)">
+            </div>
+            <button type="submit" class="btn" id="btn-verify-submit">Potvrdi i završi</button>
+        </form>
+    </div>
+
+    <!-- 6. EKRAN: DASHBOARD -->
+    <div class="screen" id="screen-dashboard">
+        <div class="success-icon">✓</div>
+        <h2 id="dash-title" style="color: var(--dark); margin-bottom: 10px;">Sve je spremno!</h2>
+        <p id="dash-desc" style="color: var(--text-muted); margin-bottom: 25px; font-size: 15px;">Dobrodošli na BusGo platformu.</p>
+        <a class="btn" href="./index.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px;">Nastavi na BusGo</a>
+        <button class="btn" onclick="logoutAndReset()" style="background: var(--dark); box-shadow: none;">Odjavi se / Logout</button>
+    </div>
+</div>
+
+<!-- --- GOOGLE ACCOUNT PICKER POPUP --- -->
+<div class="google-modal" id="googlePickerModal">
+    <div class="google-modal-content">
+        <div class="google-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span id="goog-modal-title">Izaberite nalog za BusGo</span>
+        </div>
+        
+        <!-- Nalog 1 -->
+        <div class="account-item" onclick="selectGoogleAccount('Marko Marković', 'marko.m@gmail.com', 'M')">
+            <div class="account-avatar" style="background: #ea4335;">M</div>
+            <div class="account-info">
+                <h4>Marko Marković</h4>
+                <p>marko.m@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- Nalog 2 -->
+        <div class="account-item" onclick="selectGoogleAccount('Andrej R.', 'andrej.radivojac@gmail.com', 'A')">
+            <div class="account-avatar" style="background: #4285f4;">A</div>
+            <div class="account-info">
+                <h4>Andrej Radivojac</h4>
+                <p>andrej.radivojac@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- Opcija za novi nalog -->
+        <div class="account-item" onclick="selectGoogleAccount('Novi Korisnik', 'novi.nalog@gmail.com', '+')">
+            <div class="account-avatar" style="background: #718096;">+</div>
+            <div class="account-info">
+                <h4 id="goog-use-other" style="color: #4b5563;">Koristi drugi nalog</h4>
+                <p>Use another account</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const translations = {
+        sr: {
+            subtitle: "Tvoj pametan prevoz",
+            welcomeTitle: "Dobrodošli na BusGo",
+            welcomeDesc: "Rezervišite karte i pratite vaš autobus u realnom vremenu.",
+            gotoLogin: "Prijavi se",
+            txtWelcomeNoAccount: "nemaš nalog?",
+            lnkWelcomeRegister: "registruj se",
+            loginTitle: "Prijava",
+            lblLoginUser: "Email ili Broj telefona",
+            lblLoginPass: "Lozinka",
+            btnLogin: "Uloguj se",
+            divOr: "ili",
+            btnGoogleLogin: "Nastavi putem Google-a",
+            btnGoogleReg: "Registruj se preko Google-a",
+            txtNoAccount: "nemaš nalog?",
+            lnkRegister: "registruj se",
+            registerTitle: "Registracija",
+            lblRegName: "Ime i prezime",
+            lblRegEmail: "Email adresa",
+            lblRegPhone: "Broj telefona",
+            lblRegPass: "Lozinka",
+            btnRegister: "Pošalji verifikacioni kod",
+            txtHaveAccount: "već imaš nalog?",
+            lnkLogin: "prijavi se",
+            verifyTitle: "Sigurnosna provera",
+            verifyDescSMS: "Unesite 4-cifreni kod koji smo vam poslali SMS porukom na broj: ",
+            verifyDescEmail: "Unesite 4-cifreni kod koji smo vam poslali na Email adresu: ",
+            btnVerifySubmit: "Verifikuj i aktiviraj nalog",
+            dashTitle: "Uspješno ste povezani!",
+            dashDesc: "Dobrodošli na BusGo platformu. Vaš nalog je uspješno verifikovan.",
+            cardSms: "📱 Broj & SMS",
+            cardEmail: "✉️ E-mail adresa",
+            googModalTitle: "Izaberite nalog za BusGo",
+            googUseOther: "Koristi drugi nalog"
+        },
+        en: {
+            subtitle: "Your smart transport",
+            welcomeTitle: "Welcome to BusGo",
+            welcomeDesc: "Book tickets and track your bus in real-time.",
+            gotoLogin: "Sign In to Account",
+            gotoRegister: "Create New Account",
+            loginTitle: "Sign In",
+            lblLoginUser: "Email or Phone number",
+            lblLoginPass: "Password",
+            btnLogin: "Sign In",
+            divOr: "or",
+            btnGoogleLogin: "Continue with Google",
+            btnGoogleReg: "Sign up with Google",
+            txtNoAccount: "Don't have an account?",
+            lnkRegister: "Register here",
+            registerTitle: "Registration",
+            lblRegName: "Full Name",
+            lblRegEmail: "Email Address",
+            lblRegPhone: "Phone Number",
+            lblRegPass: "Password",
+            btnRegister: "Send Verification Code",
+            txtHaveAccount: "Already have an account?",
+            lnkLogin: "Sign in here",
+            verifyTitle: "Security Check",
+            verifyDescSMS: "Enter the 4-digit verification code we sent via SMS to: ",
+            verifyDescEmail: "Enter the 4-digit verification code we sent to your Email: ",
+            btnVerifySubmit: "Verify & Activate Account",
+            dashTitle: "Successfully Connected!",
+            dashDesc: "Welcome to BusGo platform. Your account is successfully verified.",
+            cardSms: "📱 Phone & SMS",
+            cardEmail: "✉️ Email Address",
+            googModalTitle: "Choose an account for BusGo",
+            googUseOther: "Use another account"
+        }
+    };
+
+    let currentLang = 'sr';
+    let activeMethod = 'sms';
+
+    // --- TEMA NASLJEĐUJE IZ BUSGO POSTAVKI ---
+    (function inheritTheme() {
+        let theme = "light";
+        try {
+            const raw = localStorage.getItem("busgo.settings.v2");
+            if (raw) {
+                const cfg = JSON.parse(raw);
+                if (cfg && cfg.theme === "dark") theme = "dark";
+            }
+        } catch (_) {}
+        document.body.setAttribute("data-theme", theme);
+    })();
+
+    // --- GOOGLE PICKER LOGIKA ---
+    function openGooglePicker() {
+        document.getElementById('googlePickerModal').style.display = 'flex';
+    }
+
+    function selectGoogleAccount(name, email, initial) {
+        document.getElementById('googlePickerModal').style.display = 'none';
+        try {
+            localStorage.setItem("busgo.auth.v1", "1");
+            localStorage.setItem("busgo.auth.label", name);
+        } catch (_) {}
+        const t = translations[currentLang];
+        document.getElementById('dash-title').innerText = (currentLang === 'sr' ? "Zdravo, " : "Hello, ") + name + "!";
+        showScreen('screen-dashboard');
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function setRegisterMethod(method) {
+        activeMethod = method;
+        document.getElementById('card-sms').classList.remove('selected');
+        document.getElementById('card-email').classList.remove('selected');
+        document.getElementById('card-' + method).classList.add('selected');
+
+        if (method === 'sms') {
+            document.getElementById('field-phone').classList.add('visible');
+            document.getElementById('field-email').classList.remove('visible');
+            document.getElementById('reg-phone').required = true;
+            document.getElementById('reg-email').required = false;
+        } else {
+            document.getElementById('field-phone').classList.remove('visible');
+            document.getElementById('field-email').classList.add('visible');
+            document.getElementById('reg-phone').required = false;
+            document.getElementById('reg-email').required = true;
+        }
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('app-subtitle').innerText = t.subtitle;
+        document.getElementById('welcome-title').innerText = t.welcomeTitle;
+        document.getElementById('welcome-desc').innerText = t.welcomeDesc;
+        document.getElementById('btn-goto-login').innerText = t.gotoLogin;
+        document.getElementById('btn-goto-register').innerText = t.gotoRegister;
+        
+        document.getElementById('login-title').innerText = t.loginTitle;
+        document.getElementById('lbl-login-user').innerText = t.lblLoginUser;
+        document.getElementById('lbl-login-pass').innerText = t.lblLoginPass;
+        document.getElementById('btn-login').innerText = t.btnLogin;
+        document.getElementById('div-or').innerText = t.divOr;
+        document.getElementById('div-or-reg').innerText = t.divOr;
+        document.getElementById('btn-google-login').innerText = t.btnGoogleLogin;
+        document.getElementById('btn-google-reg').innerText = t.btnGoogleReg;
+        document.getElementById('txt-no-account').innerText = t.txtNoAccount;
+        document.getElementById('lnk-register').innerText = t.lnkRegister;
+
+        document.getElementById('register-title').innerText = t.registerTitle;
+        document.getElementById('lbl-reg-name').innerText = t.lblRegName;
+        document.getElementById('lbl-reg-email').innerText = t.lblRegEmail;
+        document.getElementById('lbl-reg-phone').innerText = t.lblRegPhone;
+        document.getElementById('lbl-reg-pass').innerText = t.lblRegPass;
+        document.getElementById('btn-register').innerText = t.btnRegister;
+        document.getElementById('txt-have-account').innerText = t.txtHaveAccount;
+        document.getElementById('lnk-login').innerText = t.lnkLogin;
+        document.getElementById('card-sms').innerText = t.cardSms;
+        document.getElementById('card-email').innerText = t.cardEmail;
+
+        document.getElementById('verify-title').innerText = t.verifyTitle;
+        document.getElementById('btn-verify-submit').innerText = t.btnVerifySubmit;
+        document.getElementById('dash-desc').innerText = t.dashDesc;
+        
+        document.getElementById('goog-modal-title').innerText = t.googModalTitle;
+        document.getElementById('goog-use-other').innerText = t.googUseOther;
+
+        setRegisterMethod('sms');
+        showScreen('screen-welcome');
+    }
+
+    function moveNext(current, index) {
+        if (current.value.length >= 1 && index < 3) {
+            document.querySelectorAll('.otp-input')[index + 1].focus();
+        }
+    }
+
+    function persistAuth(label) {
+        try {
+            localStorage.setItem("busgo.auth.v1", "1");
+            if (label) localStorage.setItem("busgo.auth.label", label);
+        } catch (_) {}
+    }
+
+    function logoutAndReset() {
+        try {
+            localStorage.removeItem("busgo.auth.v1");
+            localStorage.removeItem("busgo.auth.label");
+        } catch (_) {}
+        showScreen('screen-lang');
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        const user = (document.getElementById('login-user') || {}).value || "Korisnik";
+        persistAuth(user.split('@')[0] || "Korisnik");
+        document.getElementById('dash-title').innerText = translations[currentLang].dashTitle;
+        showScreen('screen-dashboard');
+    }
+
+    function handleRegister(event) {
+        event.preventDefault();
+        const t = translations[currentLang];
+        
+        if (activeMethod === 'sms') {
+            const phone = document.getElementById('reg-phone').value;
+            document.getElementById('verify-desc').innerHTML = t.verifyDescSMS + `<strong>${phone}</strong>`;
+        } else {
+            const email = document.getElementById('reg-email').value;
+            document.getElementById('verify-desc').innerHTML = t.verifyDescEmail + `<strong>${email}</strong>`;
+        }
+
+        showScreen('screen-verify');
+    }
+
+    function handleVerification(event) {
+        event.preventDefault();
+        const name = (document.getElementById('reg-name') || {}).value || "Korisnik";
+        persistAuth(name);
+        document.getElementById('dash-title').innerText = translations[currentLang].dashTitle;
+        showScreen('screen-dashboard');
+    }
+
+    // Zatvaranje Google prozora ako se klikne van njega
+    window.onclick = function(event) {
+        const modal = document.getElementById('googlePickerModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+<script src="./busgo.js"></script>
+</body>
+</html>
+

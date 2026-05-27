@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>BusGo | Odjava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./profil.css" />
+  <link rel="stylesheet" href="./busgo.css" />
+  </head>
+  <body>
+    <main class="site-shell logout-shell">
+      <section class="logout-panel">
+        <div class="logout-icon"><svg viewBox="0 0 24 24"><path d="M10 6H6.5A2.5 2.5 0 0 0 4 8.5v7A2.5 2.5 0 0 0 6.5 18H10" /><path d="M13 8.5 17 12l-4 3.5M9 12h8" /></svg></div>
+        <h1>Odjavi se</h1>
+        <p>Da li ste sigurni da se želite odjaviti?</p>
+        <div class="logout-choices">
+          <a class="secondary-btn" href="./profil.html">Otkaži</a>
+          <button class="danger-btn" type="button" id="confirm-logout">Odjavi se</button>
+        </div>
+      </section>
+    </main>
+  <script src="./busgo.js"></script>
+  <script>
+    document.getElementById("confirm-logout").addEventListener("click", function () {
+      try {
+        localStorage.removeItem("busgo.auth.v1");
+        localStorage.removeItem("busgo.auth.label");
+      } catch (_) {}
+      window.location.href = "./index.html";
+    });
+  </script>
+</body>
+</html>
+

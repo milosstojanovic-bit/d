@@ -1,0 +1,326 @@
+﻿<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusGo | Pretraga rute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./pretraga-rute.css" />
+  <link rel="stylesheet" href="./busgo.css" />
+  </head>
+  <body>
+    <main id="main-content">
+      <section class="hero" id="pretraga">
+        <div class="hero-copy">
+          <p class="eyebrow">Ruta od ta&#269;ke A do ta&#269;ke B</p>
+          <h1>Na&#273;i najbolji put kroz grad.</h1>
+          <p>
+            Unesi odakle kre&#263;e&#353;, dokle ide&#353; i izaberi da li planira&#353; polazak ili dolazak.
+            BusGo zatim prikazuje mogu&#263;e linije od najbr&#382;e do najsporije.
+          </p>
+        </div>
+
+        <form class="search-card" action="#rezultati" method="get">
+          <div class="search-heading">
+            <strong>PRETRAGA RUTE</strong>
+          </div>
+
+          <div class="route-fields">
+            <label>
+              <span class="dot hollow" aria-hidden="true"></span>
+              <small>Odakle</small>
+              <input type="text" name="odakle" value="Moja lokacija" autocomplete="street-address" aria-label="Odakle kre&#263;e&#353;" />
+            </label>
+
+            <label>
+              <span class="dot filled" aria-hidden="true"></span>
+              <small>Dokle</small>
+              <input type="text" name="dokle" value="Centar" autocomplete="off" aria-label="Dokle ide&#353;" />
+            </label>
+          </div>
+
+          <details class="time-picker" id="vrijeme">
+            <summary>
+              <span class="clock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+                  <path d="M12 6.5a.9.9 0 0 1 .9.9v4.05l2.64 1.53a.9.9 0 0 1-.9 1.56l-3.09-1.79a.9.9 0 0 1-.45-.78V7.4a.9.9 0 0 1 .9-.9Z" />
+                  <path d="M12 2.75a9.25 9.25 0 1 1 0 18.5a9.25 9.25 0 0 1 0-18.5Zm0 1.8a7.45 7.45 0 1 0 0 14.9a7.45 7.45 0 0 0 0-14.9Z" />
+                  <path d="M6.17 2.84a.9.9 0 0 1 0 1.27L4.8 5.48a.9.9 0 0 1-1.27-1.27L4.9 2.84a.9.9 0 0 1 1.27 0Zm13.3 0l1.36 1.37a.9.9 0 1 1-1.27 1.27L18.2 4.11a.9.9 0 0 1 1.27-1.27Z" />
+                </svg>
+              </span>
+              <span>
+                <small>Kada</small>
+                <strong>Odaberi polazak ili dolazak</strong>
+              </span>
+            </summary>
+
+            <div class="picker-panel">
+              <div class="mode-switch">
+                <label><input type="radio" name="vrijeme-tip" value="polazak" checked /><span>Polazak</span></label>
+                <label><input type="radio" name="vrijeme-tip" value="dolazak" /><span>Dolazak</span></label>
+              </div>
+
+              <div class="date-options">
+                <label><input type="radio" name="datum" value="danas" checked /><span><em>Danas</em><strong>24</strong><small>Maj</small></span></label>
+                <label><input type="radio" name="datum" value="sutra" /><span><em>Sutra</em><strong>25</strong><small>Maj</small></span></label>
+                <label><input type="radio" name="datum" value="utorak" /><span><em>Uto</em><strong>26</strong><small>Maj</small></span></label>
+              </div>
+
+              <div class="picker-title"><span>Dostupni polasci</span><i></i></div>
+
+              <div class="time-grid">
+                <label><input type="radio" name="vrijeme" value="10:45" /><span>10:45</span></label>
+                <label><input type="radio" name="vrijeme" value="11:00" /><span>11:00</span></label>
+                <label><input type="radio" name="vrijeme" value="11:15" /><span>11:15</span></label>
+                <label><input type="radio" name="vrijeme" value="11:45" /><span>11:45</span></label>
+                <label><input type="radio" name="vrijeme" value="12:00" /><span>12:00</span></label>
+                <label><input type="radio" name="vrijeme" value="12:15" /><span>12:15</span></label>
+                <label><input type="radio" name="vrijeme" value="12:45" /><span>12:45</span></label>
+                <label><input type="radio" name="vrijeme" value="13:00" /><span>13:00</span></label>
+                <label><input type="radio" name="vrijeme" value="13:15" /><span>13:15</span></label>
+              </div>
+            </div>
+          </details>
+
+          <p class="route-status" aria-live="polite">Odaberi vrijeme i prikaži predložene rute.</p>
+          <button type="submit">Prona&#273;i rutu</button>
+        </form>
+      </section>
+
+      <section class="results-section" id="rezultati" aria-label="Rezultati pretrage">
+        <div class="section-top">
+          <a class="back-button light-back" href="#pretraga">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <p class="eyebrow">REZULTATI</p>
+          <h2>Prona&#273;eno 5 linija</h2>
+        </div>
+
+        <div class="query-summary">
+          <div><span>Odakle</span><strong>Moja lokacija</strong></div>
+          <i></i>
+          <div><span>Dokle</span><strong>Centar</strong></div>
+          <div><span>Vrijeme</span><strong>Polazak 10:45</strong></div>
+        </div>
+
+        <div class="route-list">
+          <a class="route-card is-fastest" href="#ruta-30" aria-label="Prika&#382;i detalje za liniju 30 prema Paprikovcu">
+            <span class="line-badge">30</span>
+            <div class="route-name">
+              <div><em>BUS</em><em>Direktno</em></div>
+              <strong>Centar &rarr; Paprikovac</strong>
+            </div>
+            <div class="route-time"><strong>15 min</strong><span>za 9 min &middot; 6 stanica &middot; 14:44</span></div>
+            <b>&rsaquo;</b>
+          </a>
+
+          <a class="route-card" href="#ruta-3" aria-label="Prika&#382;i detalje za liniju 3 prema Obili&#263;evu">
+            <span class="line-badge">3</span>
+            <div class="route-name">
+              <div><em>BUS</em><em>Direktno</em></div>
+              <strong>Star&#269;evica &rarr; Obili&#263;evo</strong>
+            </div>
+            <div class="route-time"><strong>19 min</strong><span>za 7 min &middot; 9 stanica &middot; 14:46</span></div>
+            <b>&rsaquo;</b>
+          </a>
+
+          <a class="route-card" href="#ruta-11" aria-label="Prika&#382;i detalje za liniju 11 prema Petri&#263;evcu">
+            <span class="line-badge">11</span>
+            <div class="route-name">
+              <div><em>BUS</em><em>Direktno</em></div>
+              <strong>Centar &rarr; Petri&#263;evac</strong>
+            </div>
+            <div class="route-time"><strong>22 min</strong><span>za 12 min &middot; 8 stanica &middot; 14:54</span></div>
+            <b>&rsaquo;</b>
+          </a>
+
+          <a class="route-card" href="#ruta-1" aria-label="Prika&#382;i detalje za liniju 1 prema Prije&#269;anima">
+            <span class="line-badge">1</span>
+            <div class="route-name">
+              <div><em>BUS</em><em>Direktno</em></div>
+              <strong>Nova Bolnica &ndash; Prij&#269;ani</strong>
+            </div>
+            <div class="route-time"><strong>24 min</strong><span>za 3 min &middot; 7 stanica &middot; 14:47</span></div>
+            <b>&rsaquo;</b>
+          </a>
+
+          <a class="route-card" href="#ruta-6" aria-label="Prika&#382;i detalje za liniju 6 prema Zalu&#382;anima">
+            <span class="line-badge">6</span>
+            <div class="route-name">
+              <div><em>BUS</em><em>Direktno</em></div>
+              <strong>Centar &rarr; Zalu&#382;ani</strong>
+            </div>
+            <div class="route-time"><strong>28 min</strong><span>za 5 min &middot; 11 stanica &middot; 14:53</span></div>
+            <b>&rsaquo;</b>
+          </a>
+        </div>
+      </section>
+
+      <section class="detail-section route-detail" id="ruta-30" aria-label="Detalji odabrane rute za liniju 30">
+        <div class="detail-header">
+          <a class="back-button" href="#rezultati">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <div class="selected-line">
+            <span>30</span>
+            <small>BUS</small>
+          </div>
+          <div class="trip-stats">
+            <div><small>Polazak</small><strong>14:35</strong><span>za 9 min</span></div>
+            <div><small>Trajanje</small><strong>15 min</strong><span>6 stanica</span></div>
+            <div><small>Dolazak</small><strong>14:50</strong><span>2.30 KM</span></div>
+          </div>
+        </div>
+
+        <div class="stops-card">
+          <h2>Stanice na ruti</h2>
+          <ol class="stop-list">
+            <li class="active"><span></span><strong>Centar</strong><time>14:35</time></li>
+            <li><span></span><strong>Borik</strong><time>14:38</time></li>
+            <li><span></span><strong>Medicinska elektronika</strong><time>14:40</time></li>
+            <li><span></span><strong>UKC</strong><time>14:43</time></li>
+            <li><span></span><strong>Ortopedija</strong><time>14:46</time></li>
+            <li class="active"><span></span><strong>Paprikovac</strong><time>14:50</time></li>
+          </ol>
+        </div>
+
+        <a class="ticket-button" href="#karte">Kupi kartu &middot; 2.30 KM</a>
+      </section>
+
+      <section class="detail-section route-detail" id="ruta-3" aria-label="Detalji odabrane rute za liniju 3">
+        <div class="detail-header">
+          <a class="back-button" href="#rezultati">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <div class="selected-line">
+            <span>3</span>
+            <small>BUS</small>
+          </div>
+          <div class="trip-stats">
+            <div><small>Polazak</small><strong>14:39</strong><span>za 7 min</span></div>
+            <div><small>Trajanje</small><strong>19 min</strong><span>9 stanica</span></div>
+            <div><small>Dolazak</small><strong>14:58</strong><span>2.30 KM</span></div>
+          </div>
+        </div>
+
+        <div class="stops-card">
+          <h2>Stanice na ruti</h2>
+          <ol class="stop-list">
+            <li class="active"><span></span><strong>Star&#269;evica</strong><time>14:39</time></li>
+            <li><span></span><strong>Venecija most</strong><time>14:42</time></li>
+            <li><span></span><strong>Zeleni most</strong><time>14:45</time></li>
+            <li><span></span><strong>Centar</strong><time>14:48</time></li>
+            <li><span></span><strong>Gradski stadion</strong><time>14:51</time></li>
+            <li class="active"><span></span><strong>Obili&#263;evo</strong><time>14:58</time></li>
+          </ol>
+        </div>
+
+        <a class="ticket-button" href="#karte">Kupi kartu &middot; 2.30 KM</a>
+      </section>
+
+      <section class="detail-section route-detail" id="ruta-11" aria-label="Detalji odabrane rute za liniju 11">
+        <div class="detail-header">
+          <a class="back-button" href="#rezultati">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <div class="selected-line">
+            <span>11</span>
+            <small>BUS</small>
+          </div>
+          <div class="trip-stats">
+            <div><small>Polazak</small><strong>14:42</strong><span>za 12 min</span></div>
+            <div><small>Trajanje</small><strong>22 min</strong><span>8 stanica</span></div>
+            <div><small>Dolazak</small><strong>15:04</strong><span>2.30 KM</span></div>
+          </div>
+        </div>
+
+        <div class="stops-card">
+          <h2>Stanice na ruti</h2>
+          <ol class="stop-list">
+            <li class="active"><span></span><strong>Centar</strong><time>14:42</time></li>
+            <li><span></span><strong>Muzej savremene umjetnosti</strong><time>14:45</time></li>
+            <li><span></span><strong>Rebrovac</strong><time>14:49</time></li>
+            <li><span></span><strong>Hiseta</strong><time>14:53</time></li>
+            <li><span></span><strong>Vrbanja</strong><time>14:58</time></li>
+            <li class="active"><span></span><strong>Petri&#263;evac</strong><time>15:04</time></li>
+          </ol>
+        </div>
+
+        <a class="ticket-button" href="#karte">Kupi kartu &middot; 2.30 KM</a>
+      </section>
+
+      <section class="detail-section route-detail" id="ruta-1" aria-label="Detalji odabrane rute za liniju 1">
+        <div class="detail-header">
+          <a class="back-button" href="#rezultati">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <div class="selected-line">
+            <span>1</span>
+            <small>BUS</small>
+          </div>
+          <div class="trip-stats">
+            <div><small>Polazak</small><strong>14:23</strong><span>za 3 min</span></div>
+            <div><small>Trajanje</small><strong>24 min</strong><span>7 stanica</span></div>
+            <div><small>Dolazak</small><strong>14:47</strong><span>2.30 KM</span></div>
+          </div>
+        </div>
+
+        <div class="stops-card">
+          <h2>Stanice na ruti</h2>
+          <ol class="stop-list">
+            <li class="active"><span></span><strong>Nova Bolnica</strong><time>14:23</time></li>
+            <li><span></span><strong>Kampus</strong><time>14:27</time></li>
+            <li><span></span><strong>Tamaris</strong><time>14:31</time></li>
+            <li><span></span><strong>Gimnazija</strong><time>14:35</time></li>
+            <li><span></span><strong>Centar</strong><time>14:39</time></li>
+            <li><span></span><strong>Bud&#382;ak</strong><time>14:43</time></li>
+            <li class="active"><span></span><strong>Prije&#269;ani</strong><time>14:47</time></li>
+          </ol>
+        </div>
+
+        <a class="ticket-button" href="#karte">Kupi kartu &middot; 2.30 KM</a>
+      </section>
+
+      <section class="detail-section route-detail" id="ruta-6" aria-label="Detalji odabrane rute za liniju 6">
+        <div class="detail-header">
+          <a class="back-button" href="#rezultati">
+            <span aria-hidden="true">&larr;</span>
+            <span>Nazad</span>
+          </a>
+          <div class="selected-line">
+            <span>6</span>
+            <small>BUS</small>
+          </div>
+          <div class="trip-stats">
+            <div><small>Polazak</small><strong>14:41</strong><span>za 5 min</span></div>
+            <div><small>Trajanje</small><strong>28 min</strong><span>11 stanica</span></div>
+            <div><small>Dolazak</small><strong>15:09</strong><span>2.30 KM</span></div>
+          </div>
+        </div>
+
+        <div class="stops-card">
+          <h2>Stanice na ruti</h2>
+          <ol class="stop-list">
+            <li class="active"><span></span><strong>Centar</strong><time>14:41</time></li>
+            <li><span></span><strong>Mala pijaca</strong><time>14:45</time></li>
+            <li><span></span><strong>Lazarevo</strong><time>14:49</time></li>
+            <li><span></span><strong>Trapisti</strong><time>14:54</time></li>
+            <li><span></span><strong>Incel</strong><time>14:59</time></li>
+            <li class="active"><span></span><strong>Zalu&#382;ani</strong><time>15:09</time></li>
+          </ol>
+        </div>
+
+        <a class="ticket-button" id="karte" href="#pretraga">Kupi kartu &middot; 2.30 KM</a>
+      </section>
+    </main>
+  <script src="./busgo.js"></script>
+</body>
+</html>
+

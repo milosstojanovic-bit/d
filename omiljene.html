@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d1f" />
+  <meta name="description" content="Omiljene linije gradskog prevoza u Banjoj Luci." />
+  <title>BusGo | Omiljene linije</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./busgo.css" />
+  <link rel="stylesheet" href="./schedule.css" />
+</head>
+<body class="schedule-page-body fav-page-body">
+  <a class="skip-link" href="#fav-main">Preskoči na sadržaj</a>
+  <main class="schedule-page fav-page" id="fav-main">
+    <header class="schedule-hero fav-page__hero">
+      <a href="index.html#home" class="btn-back schedule-back"><span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></span>Nazad</a>
+      <div>
+        <p class="schedule-kicker">BusGo</p>
+        <h1>Omiljene linije</h1>
+        <p>Brz pristup redovima vožnje i stanicama za linije koje najčešće koristiš.</p>
+      </div>
+    </header>
+
+    <p id="fav-empty" class="fav-page__empty">Nema sačuvanih linija — uključi zvjezdicu na stranici linije.</p>
+
+    <div class="fav-page__list">
+      <article class="fav-card">
+        <input type="checkbox" class="visually-hidden fav-remove" id="fav-cb-autoprevoz-17" checked />
+        <div class="fav-card__inner">
+          <a class="fav-card__main" href="linija.html#rv-autoprevoz-17">
+            <span class="fav-card__badge" style="--fav-accent:#dc2626">17</span>
+            <span class="fav-card__text">
+              <span class="fav-card__route">Obilićevo – Nova bolnica</span>
+              <span class="fav-card__op">Autoprevoz GS</span>
+            </span>
+            <span class="fav-card__chev" aria-hidden="true">›</span>
+          </a>
+          <label class="fav-card__star-lbl" for="fav-cb-autoprevoz-17"><span class="visually-hidden">Ukloni iz omiljenih</span><span aria-hidden="true">★</span></label>
+        </div>
+      </article>
+
+      <article class="fav-card">
+        <input type="checkbox" class="visually-hidden fav-remove" id="fav-cb-pavlovic-1" checked />
+        <div class="fav-card__inner">
+          <a class="fav-card__main" href="linija.html#rv-pavlovic-1">
+            <span class="fav-card__badge" style="--fav-accent:#2563eb">1</span>
+            <span class="fav-card__text">
+              <span class="fav-card__route">Mađir – Nova bolnica</span>
+              <span class="fav-card__op">Pavlović Tours</span>
+            </span>
+            <span class="fav-card__chev" aria-hidden="true">›</span>
+          </a>
+          <label class="fav-card__star-lbl" for="fav-cb-pavlovic-1"><span class="visually-hidden">Ukloni iz omiljenih</span><span aria-hidden="true">★</span></label>
+        </div>
+      </article>
+
+      <article class="fav-card">
+        <input type="checkbox" class="visually-hidden fav-remove" id="fav-cb-pavlovic-17a" checked />
+        <div class="fav-card__inner">
+          <a class="fav-card__main" href="linija.html#rv-pavlovic-17a">
+            <span class="fav-card__badge" style="--fav-accent:#ea580c">17A</span>
+            <span class="fav-card__text">
+              <span class="fav-card__route">Starčevica – Nova bolnica</span>
+              <span class="fav-card__op">Pavlović Tours</span>
+            </span>
+            <span class="fav-card__chev" aria-hidden="true">›</span>
+          </a>
+          <label class="fav-card__star-lbl" for="fav-cb-pavlovic-17a"><span class="visually-hidden">Ukloni iz omiljenih</span><span aria-hidden="true">★</span></label>
+        </div>
+      </article>
+
+      <article class="fav-card">
+        <input type="checkbox" class="visually-hidden fav-remove" id="fav-cb-autoprevoz-13a" checked />
+        <div class="fav-card__inner">
+          <a class="fav-card__main" href="linija.html#rv-autoprevoz-13a">
+            <span class="fav-card__badge" style="--fav-accent:#dc2626">13A</span>
+            <span class="fav-card__text">
+              <span class="fav-card__route">Nova bolnica – Zalužani</span>
+              <span class="fav-card__op">Autoprevoz GS</span>
+            </span>
+            <span class="fav-card__chev" aria-hidden="true">›</span>
+          </a>
+          <label class="fav-card__star-lbl" for="fav-cb-autoprevoz-13a"><span class="visually-hidden">Ukloni iz omiljenih</span><span aria-hidden="true">★</span></label>
+        </div>
+      </article>
+    </div>
+
+    <a class="fav-page__add" href="index.html#home">Pronađi još linija</a>
+
+  </main>
+  <script src="./busgo.js"></script>
+</body>
+</html>
+
